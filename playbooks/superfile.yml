@@ -1,0 +1,31 @@
+---
+- name: "[ SUPERFILE ]"
+  hosts: all
+
+  tasks:
+    - name: Ensure required packages are installed
+      become: true
+      community.general.pacman:
+        name: superfile
+        state: present
+
+    - name: Ensure required directories are present
+      tags: ["config"]
+      ansible.builtin.file:
+        path: "{{ home }}/.config/superfile"
+        state: directory
+        mode: "0755"
+
+    - name: Configure superfile
+      tags: ["config"]
+      ansible.builtin.template:
+        src: ../templates/superfile.config.toml.j2
+        dest: "{{ home }}/.config/superfile/config.toml"
+        mode: "0644"
+
+    - name: Configure hotkeys
+      tags: ["config"]
+      ansible.builtin.template:
+        src: ../templates/superfile.hotkeys.toml.j2
+        dest: "{{ home }}/.config/superfile/hotkeys.toml"
+        mode: "0644"

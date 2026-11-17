@@ -13,7 +13,6 @@
 - ansible.builtin.import_playbook: ../playbooks/fzf.yml
 - ansible.builtin.import_playbook: ../playbooks/borg.yml
 - ansible.builtin.import_playbook: ../playbooks/python.yml
-- ansible.builtin.import_playbook: ../playbooks/asdfvm.yml
 - ansible.builtin.import_playbook: ../playbooks/direnv.yml
 - ansible.builtin.import_playbook: ../playbooks/arandr.yml
 - ansible.builtin.import_playbook: ../playbooks/network.yml
@@ -46,6 +45,7 @@
 - ansible.builtin.import_playbook: ../playbooks/whois.yml
 - ansible.builtin.import_playbook: ../playbooks/nerdctl.yml
 - ansible.builtin.import_playbook: ../playbooks/yazi.yml
+- ansible.builtin.import_playbook: ../playbooks/superfile.yml
 - ansible.builtin.import_playbook: ../playbooks/lazygit.yml
 - ansible.builtin.import_playbook: ../playbooks/opentofu.yml
 - ansible.builtin.import_playbook: ../playbooks/just.yml

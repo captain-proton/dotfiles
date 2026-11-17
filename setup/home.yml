@@ -41,6 +41,7 @@
 - ansible.builtin.import_playbook: ../playbooks/zoxide.yml
 - ansible.builtin.import_playbook: ../playbooks/whois.yml
 - ansible.builtin.import_playbook: ../playbooks/yazi.yml
+- ansible.builtin.import_playbook: ../playbooks/superfile.yml
 - ansible.builtin.import_playbook: ../playbooks/lazygit.yml
 - ansible.builtin.import_playbook: ../playbooks/hyprland.yml
 - ansible.builtin.import_playbook: ../playbooks/wofi.yml
