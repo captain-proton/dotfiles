@@ -3,9 +3,9 @@
   hosts: all
 
   vars:
-    _grype_version: "{{ grype_version | default('0.121.0') }}"
+    _grype_version: "{{ grype_version | default('0.122.1') }}"
     _grype_os_architecture: "{{ grype_os_architecture | default('linux_amd64') }}"
-    _grype_checksum: "{{ grype_checksum | default('sha256:64e07133d3486115de647a66581461dccf5c732748a0a3119077395565f15519') }}"
+    _grype_checksum: "{{ grype_checksum | default('sha256:f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538') }}"
 
   tasks:
     - name: Download grype binaries
