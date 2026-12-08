@@ -56,7 +56,7 @@
   "ui_font_family": "Fira Sans",
   "theme": {
     "mode": "{{ _zed_theme_mode }}",
-    "light": "Nord Light",
+    "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha",
   },
 {% if _zed_theme_mode == 'dark' %}
@@ -119,8 +119,12 @@
       "**/ansible/*.yaml",
     ],
   },
+{% if _zed_languages %}
+  "languages":
+    {{ _zed_languages | to_nice_json(indent=2, sort_keys=false) | indent(4) }},
+{% endif %}
 {% if _zed_language_models %}
   "language_models":
-    {{ _zed_language_models | to_nice_json(indent=2, sort_keys=false) | indent(4) }}
+    {{ _zed_language_models | to_nice_json(indent=2, sort_keys=false) | indent(4) }},
 {% endif %}
 }
