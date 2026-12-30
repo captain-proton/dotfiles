@@ -3,9 +3,9 @@
   hosts: all
 
   vars:
-    _mitos_version: "{{ mitos_version | default('0.3.0') }}"
+    _mitos_version: "{{ mitos_version | default('0.4.0') }}"
     _mitos_arch: "{{ mitos_arch | default('x86_64-linux') }}"
-    _mitos_checksum: "{{ mitos_checksum | default('sha256:3c575d43297cbc39a19cad8057f0f57768699946bffdd396259692c8badc3614') }}"
+    _mitos_checksum: "{{ mitos_checksum | default('sha256:a4eeea3ba8cdf01d370f2bd87c8cc46ca143ea0dbd4977f78a944f62a76b3269') }}"
     _mitos_default_download_url: "https://github.com/mitos-editor/mitos/releases/download/v{{ _mitos_version }}/mitos-v{{ _mitos_version }}-{{ _mitos_arch }}.tar.xz" # noqa: yaml[line-length]
     _mitos_download_url: "{{ mitos_download_url | default(_mitos_default_download_url) }}"
     _mitos_default_path: "{{ home }}/.mitos"
