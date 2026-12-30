@@ -54,16 +54,6 @@
         - slurp
         - nwg-displays
 
-    - name: Kvantum theming
-      become: true
-      community.general.pacman:
-        name: "{{ item }}"
-        state: present
-      loop:
-        - kvantum
-        - kvantum-qt5
-        - kvantum-theme-materia
-
     - name: Ensure xdg desktop portal dir exists
       ansible.builtin.file:
         dest: "{{ home }}/.config/xdg-desktop-portal"

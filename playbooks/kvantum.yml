@@ -1,0 +1,32 @@
+---
+- name: "[ KVANTUM ]"
+  hosts: all
+
+  vars:
+    _kvantum_catppuccin_version: "{{ kvantum_catppuccin_version | default('71105d224fef95dd023691303477ce3eea487457') }}"
+    _kvantum_catppuccin_default_path: "{{ home }}/.local/share/kvantum-catppuccin"
+    _kvantum_catppuccin_path: "{{ kvantum_catppuccin_path | default(_kvantum_catppuccin_default_path) }}"
+
+  tasks:
+
+    - name: Kvantum theming
+      become: true
+      community.general.pacman:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - kvantum
+        - kvantum-qt5
+        - kvantum-theme-materia
+
+    - name: Ensure kvantum theme dir is present
+      ansible.builtin.file:
+        path: "{{ _kvantum_catppuccin_path }}"
+        state: directory
+        mode: "0755"
+
+    - name: Clone kvantum catppuccin themes
+      ansible.builtin.git:
+        repo: https://github.com/catppuccin/kvantum.git
+        version: "{{ _kvantum_catppuccin_version }}"
+        dest: "{{ _kvantum_catppuccin_path }}"
